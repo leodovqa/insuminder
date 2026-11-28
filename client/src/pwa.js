@@ -438,11 +438,11 @@ export async function promptPwaInstall() {
 }
 
 export const ANDROID_PACKAGE_INFO = {
-  version: '2.3.3',
+  version: '2.3.4',
   packageName: 'com.insuminder.app',
   fileName: 'InsuMinder.apk',
   downloadUrl: '/api/download/android',
-  releaseUrl: 'https://github.com/leodovqa/InsuMinder/releases/latest/download/InsuMinder.apk'
+  releaseUrl: 'https://github.com/leodovqa/insuminder/releases/latest/download/InsuMinder.apk'
 };
 
 export const APP_CURRENT_CHANGELOG = {

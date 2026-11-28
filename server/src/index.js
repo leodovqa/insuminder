@@ -1309,15 +1309,15 @@ app.delete('/api/foods/:id', requireAuth, (req, res) => {
 
 // Android APK Download Endpoint
 app.get('/api/download/android', async (req, res) => {
-  const releaseApkUrl = 'https://github.com/leodovqa/InsuMinder/releases/latest/download/InsuMinder.apk';
+  const releaseApkUrl = 'https://github.com/leodovqa/insuminder/releases/latest/download/InsuMinder.apk';
   if (req.query.info === 'true') {
     return res.json({
       success: true,
       downloadUrl: releaseApkUrl,
-      version: '2.3.3',
+      version: '2.3.4',
       packageName: 'com.insuminder.app',
       name: 'InsuMinder.apk',
-      sha256Url: 'https://github.com/leodovqa/InsuMinder/releases/latest/download/InsuMinder.apk.sha256',
+      sha256Url: 'https://github.com/leodovqa/insuminder/releases/latest/download/InsuMinder.apk.sha256',
       signature: 'Android Scheme v2/v3 Verified',
       verified: true
     });

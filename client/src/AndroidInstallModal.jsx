@@ -146,7 +146,7 @@ export default function AndroidInstallModal({ isOpen, onClose }) {
                   <span>{t('androidModal.verifyChecksum')}</span>
                 </div>
                 <a
-                  href="https://github.com/leodovqa/InsuMinder/releases/latest"
+                  href="https://github.com/leodovqa/insuminder/releases/latest"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="android-verify-link"
