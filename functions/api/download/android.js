@@ -2,16 +2,16 @@ export async function onRequestGet(context) {
   const { request } = context;
   const url = new URL(request.url);
 
-  const releaseApkUrl = 'https://github.com/leodovqa/InsuMinder/releases/latest/download/InsuMinder.apk';
+  const releaseApkUrl = 'https://github.com/leodovqa/insuminder/releases/latest/download/InsuMinder.apk';
 
   if (url.searchParams.get('info') === 'true') {
     return new Response(JSON.stringify({
       success: true,
       downloadUrl: releaseApkUrl,
-      version: '2.3.3',
+      version: '2.3.4',
       packageName: 'com.insuminder.app',
       name: 'InsuMinder.apk',
-      sha256Url: 'https://github.com/leodovqa/InsuMinder/releases/latest/download/InsuMinder.apk.sha256',
+      sha256Url: 'https://github.com/leodovqa/insuminder/releases/latest/download/InsuMinder.apk.sha256',
       signature: 'Android Scheme v2/v3 Verified',
       verified: true
     }), {

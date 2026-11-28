@@ -7,7 +7,7 @@ describe('Android APK Download Endpoint', () => {
   it('returns JSON information when ?info=true is requested', async () => {
     const app = express();
     app.get('/api/download/android', (req, res) => {
-      const releaseApkUrl = 'https://github.com/leodovqa/InsuMinder/releases/latest/download/InsuMinder.apk';
+      const releaseApkUrl = 'https://github.com/leodovqa/insuminder/releases/latest/download/InsuMinder.apk';
       if (req.query.info === 'true') {
         return res.json({
           success: true,
@@ -38,7 +38,7 @@ describe('Android APK Download Endpoint', () => {
   it('redirects with 302 to the latest GitHub Release APK when accessed directly', async () => {
     const app = express();
     app.get('/api/download/android', (req, res) => {
-      const releaseApkUrl = 'https://github.com/leodovqa/InsuMinder/releases/latest/download/InsuMinder.apk';
+      const releaseApkUrl = 'https://github.com/leodovqa/insuminder/releases/latest/download/InsuMinder.apk';
       return res.redirect(302, releaseApkUrl);
     });
 
@@ -48,7 +48,7 @@ describe('Android APK Download Endpoint', () => {
 
     const res = await fetch(`http://localhost:${port}/api/download/android`, { redirect: 'manual' });
     assert.equal(res.status, 302);
-    assert.equal(res.headers.get('location'), 'https://github.com/leodovqa/InsuMinder/releases/latest/download/InsuMinder.apk');
+    assert.equal(res.headers.get('location'), 'https://github.com/leodovqa/insuminder/releases/latest/download/InsuMinder.apk');
 
     await new Promise((resolve) => server.close(resolve));
   });

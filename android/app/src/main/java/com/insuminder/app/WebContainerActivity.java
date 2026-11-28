@@ -738,7 +738,7 @@ public class WebContainerActivity extends androidx.appcompat.app.AppCompatActivi
                 try {
                     String targetUrl = (url != null && !url.trim().isEmpty())
                             ? url.trim()
-                            : "https://github.com/leodovqa/InsuMinder/releases/latest/download/InsuMinder.apk";
+                            : "https://github.com/leodovqa/insuminder/releases/latest/download/InsuMinder.apk";
                     Intent i = new Intent(Intent.ACTION_VIEW, Uri.parse(targetUrl));
                     i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
                     startActivity(i);

@@ -9,7 +9,7 @@
 
 > **Status**: ✅ REMEDIATED in v1.8.1 (`fix/rotate-vapid-keys-and-remove-hardcoded-secrets`)  
 > **Source**: GitGuardian Secret Detection Alert (`October 18th 2026, 06:32:41 UTC`)  
-> **Repository**: `leodovqa/InsuMinder`
+> **Repository**: `leodovqa/insuminder`
 
 ### Incident Details
 - **Secret Type**: VAPID Private Key
