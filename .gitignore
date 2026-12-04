@@ -30,3 +30,6 @@ local.properties
 serviceAccountKey.json
 service-account*.json
 firebase-key.json
+
+# Graphify local knowledge-graph output
+graphify-out/
