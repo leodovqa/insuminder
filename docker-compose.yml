@@ -21,6 +21,7 @@ services:
       - "5173:5173"
     environment:
       - VITE_BACKEND_URL=http://server:5000
+      - VITE_USE_POLLING=true
     volumes:
       - ./client/src:/app/src
       - ./client/public:/app/public
