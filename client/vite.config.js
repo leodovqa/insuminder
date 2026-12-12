@@ -6,6 +6,7 @@ import process from 'node:process'
 export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, process.cwd(), '')
   const target = env.VITE_BACKEND_URL || 'http://localhost:5000'
+  const usePolling = env.VITE_USE_POLLING === 'true' || env.CHOKIDAR_USEPOLLING === 'true'
 
   return {
     plugins: [react()],
@@ -13,7 +14,9 @@ export default defineConfig(({ mode }) => {
       host: true,
       port: 5173,
       watch: {
-        usePolling: true,
+        usePolling,
+        ...(usePolling ? { interval: 1500, binaryInterval: 3000 } : {}),
+        ignored: ['**/node_modules/**', '**/.git/**', '**/dist/**'],
       },
       proxy: {
         '/api': {
