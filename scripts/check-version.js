@@ -183,12 +183,16 @@ if (fs.existsSync(serverPkgPath)) {
 }
 
 // 6. client/src/pwa.js
+const expectedApkFileName = `InsuMinder-v${canonicalVersion}.apk`;
 const pwaPath = path.join(rootDir, 'client/src/pwa.js');
 if (fs.existsSync(pwaPath)) {
   const pwaContent = fs.readFileSync(pwaPath, 'utf8');
   const pwaMatch = pwaContent.match(/ANDROID_PACKAGE_INFO\s*=\s*\{[^}]*version:\s*['"]([^'"]+)['"]/);
   if (!pwaMatch || pwaMatch[1] !== canonicalVersion) {
     error(`client/src/pwa.js ANDROID_PACKAGE_INFO.version (${pwaMatch ? pwaMatch[1] : 'not found'}) does not match ${canonicalVersion}`);
+  }
+  if (!pwaContent.includes(expectedApkFileName)) {
+    error(`client/src/pwa.js ANDROID_PACKAGE_INFO must reference ${expectedApkFileName}`);
   }
 } else {
   error(`Missing client/src/pwa.js at: ${pwaPath}`);

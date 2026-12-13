@@ -1309,15 +1309,17 @@ app.delete('/api/foods/:id', requireAuth, (req, res) => {
 
 // Android APK Download Endpoint
 app.get('/api/download/android', async (req, res) => {
-  const releaseApkUrl = 'https://github.com/leodovqa/insuminder/releases/latest/download/InsuMinder.apk';
+  const version = '2.4.4';
+  const apkFileName = `InsuMinder-v${version}.apk`;
+  const releaseApkUrl = `https://github.com/leodovqa/insuminder/releases/latest/download/${apkFileName}`;
   if (req.query.info === 'true') {
     return res.json({
       success: true,
       downloadUrl: releaseApkUrl,
-      version: '2.4.3',
+      version: '2.4.4',
       packageName: 'com.insuminder.app',
-      name: 'InsuMinder.apk',
-      sha256Url: 'https://github.com/leodovqa/insuminder/releases/latest/download/InsuMinder.apk.sha256',
+      name: apkFileName,
+      sha256Url: `${releaseApkUrl}.sha256`,
       signature: 'Android Scheme v2/v3 Verified',
       verified: true
     });
@@ -1327,7 +1329,7 @@ app.get('/api/download/android', async (req, res) => {
     const apkRes = await fetch(releaseApkUrl, { redirect: 'follow' });
     if (apkRes.ok && apkRes.body) {
       res.setHeader('Content-Type', 'application/vnd.android.package-archive');
-      res.setHeader('Content-Disposition', 'attachment; filename="InsuMinder.apk"');
+      res.setHeader('Content-Disposition', `attachment; filename="${apkFileName}"`);
       res.setHeader('Cache-Control', 'public, max-age=3600');
       const length = apkRes.headers.get('content-length');
       if (length) res.setHeader('Content-Length', length);
