@@ -83,11 +83,17 @@ export default function UpdateBanner() {
           setIsUpdating(true);
           setUpdateError(null);
           setProgress({ percent: 15, stage: 'checking' });
-          applyAppUpdate(ver, (p) => setProgress(p)).catch((err) => {
-            console.error('[UpdateBanner] Failed to apply update from trigger:', err);
-            setIsUpdating(false);
-            setUpdateError(err?.message || t('appUpdate.errorNetwork'));
-          });
+          applyAppUpdate(ver, (p) => setProgress(p))
+            .then(() => {
+              if (isAndroidApp()) {
+                setIsUpdating(false);
+              }
+            })
+            .catch((err) => {
+              console.error('[UpdateBanner] Failed to apply update from trigger:', err);
+              setIsUpdating(false);
+              setUpdateError(err?.message || t('appUpdate.errorNetwork'));
+            });
         }
         return curr;
       });
@@ -171,6 +177,9 @@ export default function UpdateBanner() {
     setProgress({ percent: 15, stage: 'checking' });
     try {
       await applyAppUpdate(updateInfo.newVersion, (p) => setProgress(p));
+      if (isAndroidApp()) {
+        setIsUpdating(false);
+      }
     } catch (e) {
       console.error('[UpdateBanner] Failed to apply update:', e);
       setIsUpdating(false);

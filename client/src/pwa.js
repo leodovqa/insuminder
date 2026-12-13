@@ -438,28 +438,28 @@ export async function promptPwaInstall() {
 }
 
 export const ANDROID_PACKAGE_INFO = {
-  version: '2.4.3',
+  version: '2.4.4',
   packageName: 'com.insuminder.app',
-  fileName: 'InsuMinder.apk',
+  fileName: 'InsuMinder-v2.4.4.apk',
   downloadUrl: '/api/download/android',
-  releaseUrl: 'https://github.com/leodovqa/insuminder/releases/latest/download/InsuMinder.apk'
+  releaseUrl: 'https://github.com/leodovqa/insuminder/releases/latest/download/InsuMinder-v2.4.4.apk'
 };
 
 export const APP_CURRENT_CHANGELOG = {
   en: [
-    "Native CLI and PowerShell token telemetry tools (tokens.ps1, tokens.bat, scripts/show-tokens.js)",
-    "Real-time AI context window occupancy and prompt cache ratio tracking",
-    "Developer environment documentation and AGENTS.md guide update"
+    "Versioned APK downloads (InsuMinder-v2.4.4.apk) so every release file clearly shows its version",
+    "Fixed Android APK release pipeline reliability with Gradle retry and stale asset cleanup",
+    "Fixed Android WebView pause/resume lifecycle, renderer crash recovery, and update modal lock during phone calls"
   ],
   he: [
-    "כלי טלמטריה ומעקב טוקנים ייעודיים ב-PowerShell ו-CLI (tokens.ps1, tokens.bat)",
-    "מעקב בזמן אמת אחר תפוסת חלון ההקשר (Context) ואחוזי המטמון (Prompt Cache) של ה-AI",
-    "עדכון תיעוד סביבת הפיתוח ומדריך ההפעלה AGENTS.md"
+    "שמות קבצי APK עם מספר גרסה (InsuMinder-v2.4.4.apk) לזיהוי ברור של כל הורדה",
+    "שיפור יציבות בניית ה-APK ב-CI עם ניסיונות חוזרים וניקוי קבצים ישנים",
+    "תיקון מחזור חיי WebView, התאוששות מקריסת מנוע ותקיעת חלון העדכון בזמן שיחות טלפון"
   ],
   ru: [
-    "Нативные инструменты телеметрии токенов для CLI и PowerShell (tokens.ps1, tokens.bat)",
-    "Отслеживание заполнения контекстного окна и эффективности кэша промптов (Prompt Cache)",
-    "Обновление документации среды разработки и руководства AGENTS.md"
+    "Версионные имена APK-файлов (InsuMinder-v2.4.4.apk) для точного определения версии при загрузке",
+    "Повышена надёжность сборки Android APK в CI с повторами Gradle и очисткой старых файлов",
+    "Исправлен жизненный цикл WebView, восстановление рендерера и блокировка окна обновления во время звонков"
   ]
 };
 

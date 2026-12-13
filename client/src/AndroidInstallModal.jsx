@@ -76,7 +76,7 @@ export default function AndroidInstallModal({ isOpen, onClose }) {
                   href={ANDROID_PACKAGE_INFO.releaseUrl}
                   onClick={handleDownloadAgain}
                   className="android-manual-download-link"
-                  download="InsuMinder.apk"
+                  download={ANDROID_PACKAGE_INFO.fileName}
                 >
                   {t('androidModal.downloadManual')}
                 </a>
@@ -163,7 +163,7 @@ export default function AndroidInstallModal({ isOpen, onClose }) {
             href={ANDROID_PACKAGE_INFO.releaseUrl}
             onClick={handleDownloadAgain}
             className="android-direct-download-btn"
-            download="InsuMinder.apk"
+            download={ANDROID_PACKAGE_INFO.fileName}
           >
             <svg
               className="download-btn-icon"

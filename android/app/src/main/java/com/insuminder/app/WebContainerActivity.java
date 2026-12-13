@@ -30,6 +30,7 @@ import android.view.Window;
 import android.view.WindowManager;
 import android.webkit.CookieManager;
 import android.webkit.PermissionRequest;
+import android.webkit.RenderProcessGoneDetail;
 import android.webkit.ServiceWorkerClient;
 import android.webkit.ServiceWorkerController;
 import android.webkit.WebChromeClient;
@@ -339,6 +340,20 @@ public class WebContainerActivity extends androidx.appcompat.app.AppCompatActivi
             public void onPageStarted(WebView view, String url, Bitmap favicon) {
                 super.onPageStarted(view, url, favicon);
             }
+
+            @Override
+            public boolean onRenderProcessGone(WebView view, RenderProcessGoneDetail detail) {
+                Log.w("InsuMinder", "WebView render process gone; recovering container");
+                if (mWebView != null && view == mWebView) {
+                    try {
+                        mWebView.reload();
+                        return true;
+                    } catch (Exception e) {
+                        Log.e("InsuMinder", "Failed to reload WebView after renderer crash: " + e.getMessage());
+                    }
+                }
+                return super.onRenderProcessGone(view, detail);
+            }
         });
 
         // Delegate file downloads (such as APK updates) to the Android system download manager / browser
@@ -387,12 +402,21 @@ public class WebContainerActivity extends androidx.appcompat.app.AppCompatActivi
     }
 
     @Override
+    protected void onPause() {
+        if (mWebView != null) {
+            mWebView.onPause();
+        }
+        super.onPause();
+    }
+
+    @Override
     protected void onResume() {
         super.onResume();
-        notifyNotificationPermissionResult(hasNotificationPermission());
         if (mWebView != null) {
+            mWebView.onResume();
             runOnUiThread(() -> mWebView.evaluateJavascript("window.__onNativeResume && window.__onNativeResume();", null));
         }
+        notifyNotificationPermissionResult(hasNotificationPermission());
     }
 
     private Uri resolveTargetUri(Uri rawUri) {
@@ -738,7 +762,7 @@ public class WebContainerActivity extends androidx.appcompat.app.AppCompatActivi
                 try {
                     String targetUrl = (url != null && !url.trim().isEmpty())
                             ? url.trim()
-                            : "https://github.com/leodovqa/insuminder/releases/latest/download/InsuMinder.apk";
+                            : "https://github.com/leodovqa/insuminder/releases/latest/download/InsuMinder-v" + BuildConfig.VERSION_NAME + ".apk";
                     Intent i = new Intent(Intent.ACTION_VIEW, Uri.parse(targetUrl));
                     i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
                     startActivity(i);
@@ -916,7 +940,20 @@ public class WebContainerActivity extends androidx.appcompat.app.AppCompatActivi
 
     private void handleBackPressed() {
         if (mWebView != null) {
-            runOnUiThread(() -> mWebView.evaluateJavascript("window.__onNativeBackPressed ? window.__onNativeBackPressed() : false;", null));
+            runOnUiThread(() -> mWebView.evaluateJavascript(
+                "window.__onNativeBackPressed ? Boolean(window.__onNativeBackPressed()) : false;",
+                result -> {
+                    if (!"true".equals(result)) {
+                        if (mWebView != null && mWebView.canGoBack()) {
+                            mWebView.goBack();
+                        } else {
+                            finish();
+                        }
+                    }
+                }
+            ));
+        } else {
+            finish();
         }
     }
 
@@ -942,6 +979,11 @@ public class WebContainerActivity extends androidx.appcompat.app.AppCompatActivi
     protected void onDestroy() {
         if (sActiveInstance == this) {
             sActiveInstance = null;
+        }
+        if (mWebView != null) {
+            mWebView.stopLoading();
+            mWebView.destroy();
+            mWebView = null;
         }
         super.onDestroy();
     }

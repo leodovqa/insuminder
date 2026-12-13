@@ -2,16 +2,18 @@ export async function onRequestGet(context) {
   const { request } = context;
   const url = new URL(request.url);
 
-  const releaseApkUrl = 'https://github.com/leodovqa/insuminder/releases/latest/download/InsuMinder.apk';
+  const version = '2.4.4';
+  const apkFileName = `InsuMinder-v${version}.apk`;
+  const releaseApkUrl = `https://github.com/leodovqa/insuminder/releases/latest/download/${apkFileName}`;
 
   if (url.searchParams.get('info') === 'true') {
     return new Response(JSON.stringify({
       success: true,
       downloadUrl: releaseApkUrl,
-      version: '2.4.3',
+      version: '2.4.4',
       packageName: 'com.insuminder.app',
-      name: 'InsuMinder.apk',
-      sha256Url: 'https://github.com/leodovqa/insuminder/releases/latest/download/InsuMinder.apk.sha256',
+      name: apkFileName,
+      sha256Url: `${releaseApkUrl}.sha256`,
       signature: 'Android Scheme v2/v3 Verified',
       verified: true
     }), {
@@ -37,7 +39,7 @@ export async function onRequestGet(context) {
 
     const headers = new Headers(upstreamRes.headers);
     headers.set('Content-Type', 'application/vnd.android.package-archive');
-    headers.set('Content-Disposition', 'attachment; filename="InsuMinder.apk"');
+    headers.set('Content-Disposition', `attachment; filename="${apkFileName}"`);
     headers.set('Cache-Control', 'public, max-age=3600');
 
     return new Response(upstreamRes.body, {
