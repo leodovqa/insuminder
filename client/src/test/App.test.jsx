@@ -1617,7 +1617,7 @@ describe('App Component - Home & Logs UI Tests', () => {
       render(<App />);
 
       // 1. Verify app footer version
-      expect(screen.getByText(/Dovgans • InsuMinder v2\.4\.4/i)).toBeInTheDocument();
+      expect(screen.getByText(/Dovgans • InsuMinder v2\.4\.5/i)).toBeInTheDocument();
 
       // 2. Verify sidebar nav drawer version
       expect(screen.getByText('InsuMinder v2.4.5')).toBeInTheDocument();
@@ -1639,7 +1639,7 @@ describe('App Component - Home & Logs UI Tests', () => {
       expect(whatsNewBtn).toBeInTheDocument();
       fireEvent.click(whatsNewBtn);
 
-      expect(screen.getByText(/Versioned APK downloads \(InsuMinder-v2\.4\.4\.apk\)/i)).toBeInTheDocument();
+      expect(screen.getByText(/Versioned APK downloads \(InsuMinder-v2\.4\.5\.apk\)/i)).toBeInTheDocument();
     });
 
     it('displays Up to Date and Check for Updates on Android in About card in Settings', async () => {
