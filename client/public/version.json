@@ -1,59 +1,60 @@
 {
-  "version": "2.4.4",
-  "versionCode": 36,
-  "versionHistory": [
-    "1.0.0",
-    "1.1.0",
-    "1.2.0",
-    "1.3.0",
-    "1.4.0",
-    "1.5.0",
-    "1.6.0",
-    "1.7.0",
-    "1.8.0",
-    "1.8.1",
-    "1.9.0",
-    "1.9.1",
-    "1.9.2",
-    "1.9.3",
-    "1.9.4",
-    "1.9.5",
-    "1.9.6",
-    "1.9.7",
-    "1.9.8",
-    "1.9.9",
-    "1.9.10",
-    "2.0.0",
-    "2.0.1",
-    "2.1.0",
-    "2.2.0",
-    "2.3.0",
-    "2.3.1",
-    "2.3.2",
-    "2.3.3",
-    "2.3.4",
-    "2.4.0",
-    "2.4.1",
-    "2.4.2",
-    "2.4.3",
-    "2.4.4"
-  ],
-  "buildTime": "2026-12-13T10:25:00.000Z",
-  "changes": {
-    "en": [
-      "Versioned APK downloads (InsuMinder-v2.4.4.apk) so every release file clearly shows its version",
-      "Fixed Android APK release pipeline reliability with Gradle retry and stale asset cleanup",
-      "Fixed Android WebView pause/resume lifecycle, renderer crash recovery, and update modal lock during phone calls"
-    ],
-    "he": [
-      "שמות קבצי APK עם מספר גרסה (InsuMinder-v2.4.4.apk) לזיהוי ברור של כל הורדה",
-      "שיפור יציבות בניית ה-APK ב-CI עם ניסיונות חוזרים וניקוי קבצים ישנים",
-      "תיקון מחזור חיי WebView, התאוששות מקריסת מנוע ותקיעת חלון העדכון בזמן שיחות טלפון"
-    ],
-    "ru": [
-      "Версионные имена APK-файлов (InsuMinder-v2.4.4.apk) для точного определения версии при загрузке",
-      "Повышена надёжность сборки Android APK в CI с повторами Gradle и очисткой старых файлов",
-      "Исправлен жизненный цикл WebView, восстановление рендерера и блокировка окна обновления во время звонков"
-    ]
-  }
+    "version":  "2.4.5",
+    "versionCode":  37,
+    "versionHistory":  [
+                           "1.0.0",
+                           "1.1.0",
+                           "1.2.0",
+                           "1.3.0",
+                           "1.4.0",
+                           "1.5.0",
+                           "1.6.0",
+                           "1.7.0",
+                           "1.8.0",
+                           "1.8.1",
+                           "1.9.0",
+                           "1.9.1",
+                           "1.9.2",
+                           "1.9.3",
+                           "1.9.4",
+                           "1.9.5",
+                           "1.9.6",
+                           "1.9.7",
+                           "1.9.8",
+                           "1.9.9",
+                           "1.9.10",
+                           "2.0.0",
+                           "2.0.1",
+                           "2.1.0",
+                           "2.2.0",
+                           "2.3.0",
+                           "2.3.1",
+                           "2.3.2",
+                           "2.3.3",
+                           "2.3.4",
+                           "2.4.0",
+                           "2.4.1",
+                           "2.4.2",
+                           "2.4.3",
+                           "2.4.4",
+                           "2.4.5"
+                       ],
+    "buildTime":  "2026-12-13T10:25:00.000Z",
+    "changes":  {
+                    "en":  [
+                               "Versioned APK downloads (InsuMinder-v2.4.4.apk) so every release file clearly shows its version",
+                               "Fixed Android APK release pipeline reliability with Gradle retry and stale asset cleanup",
+                               "Fixed Android WebView pause/resume lifecycle, renderer crash recovery, and update modal lock during phone calls"
+                           ],
+                    "he":  [
+                               "שמות קבצי APK עם מספר גרסה (InsuMinder-v2.4.4.apk) לזיהוי ברור של כל הורדה",
+                               "שיפור יציבות בניית ה-APK ב-CI עם ניסיונות חוזרים וניקוי קבצים ישנים",
+                               "תיקון מחזור חיי WebView, התאוששות מקריסת מנוע ותקיעת חלון העדכון בזמן שיחות טלפון"
+                           ],
+                    "ru":  [
+                               "Версионные имена APK-файлов (InsuMinder-v2.4.4.apk) для точного определения версии при загрузке",
+                               "Повышена надёжность сборки Android APK в CI с повторами Gradle и очисткой старых файлов",
+                               "Исправлен жизненный цикл WebView, восстановление рендерера и блокировка окна обновления во время звонков"
+                           ]
+                }
 }

@@ -1309,14 +1309,14 @@ app.delete('/api/foods/:id', requireAuth, (req, res) => {
 
 // Android APK Download Endpoint
 app.get('/api/download/android', async (req, res) => {
-  const version = '2.4.4';
+  const version = '2.4.5';
   const apkFileName = `InsuMinder-v${version}.apk`;
   const releaseApkUrl = `https://github.com/leodovqa/insuminder/releases/latest/download/${apkFileName}`;
   if (req.query.info === 'true') {
     return res.json({
       success: true,
       downloadUrl: releaseApkUrl,
-      version: '2.4.4',
+      version: '2.4.5',
       packageName: 'com.insuminder.app',
       name: apkFileName,
       sha256Url: `${releaseApkUrl}.sha256`,

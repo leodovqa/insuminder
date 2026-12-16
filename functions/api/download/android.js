@@ -2,7 +2,7 @@ export async function onRequestGet(context) {
   const { request } = context;
   const url = new URL(request.url);
 
-  const version = '2.4.4';
+  const version = '2.4.5';
   const apkFileName = `InsuMinder-v${version}.apk`;
   const releaseApkUrl = `https://github.com/leodovqa/insuminder/releases/latest/download/${apkFileName}`;
 
@@ -10,7 +10,7 @@ export async function onRequestGet(context) {
     return new Response(JSON.stringify({
       success: true,
       downloadUrl: releaseApkUrl,
-      version: '2.4.4',
+      version: '2.4.5',
       packageName: 'com.insuminder.app',
       name: apkFileName,
       sha256Url: `${releaseApkUrl}.sha256`,
