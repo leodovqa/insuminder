@@ -17,19 +17,14 @@ services:
     build:
       context: ./client
       dockerfile: Dockerfile
+      target: ${IMOH_DOCKER_MODE:-prod}
     ports:
       - "5173:5173"
     environment:
       - VITE_BACKEND_URL=http://server:5000
-      - VITE_USE_POLLING=true
-    volumes:
-      - ./client/src:/app/src
-      - ./client/public:/app/public
-      - ./client/index.html:/app/index.html
     depends_on:
       - server
     restart: unless-stopped
 
 volumes:
   insuminder-db-data:
-
