@@ -265,8 +265,8 @@ describe('PWA Installation Detection & Persistence Tests', () => {
   });
 
   it('exports valid ANDROID_PACKAGE_INFO and APP_CURRENT_CHANGELOG with 3-language parity', () => {
-    expect(pwa.ANDROID_PACKAGE_INFO.version).toBe('2.4.5');
-    expect(pwa.ANDROID_PACKAGE_INFO.fileName).toBe('InsuMinder-v2.4.5.apk');
+    expect(pwa.ANDROID_PACKAGE_INFO.version).toBe('2.5.0');
+    expect(pwa.ANDROID_PACKAGE_INFO.fileName).toBe('InsuMinder-v2.5.0.apk');
     expect(pwa.APP_CURRENT_CHANGELOG.en.length).toBeGreaterThan(0);
     expect(pwa.APP_CURRENT_CHANGELOG.he.length).toBeGreaterThan(0);
     expect(pwa.APP_CURRENT_CHANGELOG.ru.length).toBeGreaterThan(0);
@@ -405,7 +405,7 @@ describe('PWA Installation Detection & Persistence Tests', () => {
 
     try {
       pwa.downloadAndroidApk();
-      expect(downloadedUrl).toBe('https://github.com/leodovqa/insuminder/releases/latest/download/InsuMinder-v2.4.5.apk');
+      expect(downloadedUrl).toBe('https://github.com/leodovqa/insuminder/releases/latest/download/InsuMinder-v2.5.0.apk');
     } finally {
       delete window.AndroidBridge;
     }

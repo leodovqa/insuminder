@@ -7,6 +7,7 @@ export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, process.cwd(), '')
   const target = env.VITE_BACKEND_URL || 'http://localhost:5000'
   const usePolling = env.VITE_USE_POLLING === 'true' || env.CHOKIDAR_USEPOLLING === 'true'
+  const pollInterval = Number(env.IMOH_VITE_POLL_INTERVAL || 3000)
 
   return {
     plugins: [react()],
@@ -15,8 +16,8 @@ export default defineConfig(({ mode }) => {
       port: 5173,
       watch: {
         usePolling,
-        ...(usePolling ? { interval: 1500, binaryInterval: 3000 } : {}),
-        ignored: ['**/node_modules/**', '**/.git/**', '**/dist/**'],
+        ...(usePolling ? { interval: pollInterval, binaryInterval: pollInterval * 2 } : {}),
+        ignored: ['**/node_modules/**', '**/.git/**', '**/dist/**', '**/public/**'],
       },
       proxy: {
         '/api': {

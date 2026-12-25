@@ -438,26 +438,26 @@ export async function promptPwaInstall() {
 }
 
 export const ANDROID_PACKAGE_INFO = {
-  version: '2.4.5',
+  version: '2.5.0',
   packageName: 'com.insuminder.app',
-  fileName: 'InsuMinder-v2.4.5.apk',
+  fileName: 'InsuMinder-v2.5.0.apk',
   downloadUrl: '/api/download/android',
-  releaseUrl: 'https://github.com/leodovqa/insuminder/releases/latest/download/InsuMinder-v2.4.5.apk'
+  releaseUrl: 'https://github.com/leodovqa/insuminder/releases/latest/download/InsuMinder-v2.5.0.apk'
 };
 
 export const APP_CURRENT_CHANGELOG = {
   en: [
-    "Versioned APK downloads (InsuMinder-v2.4.5.apk) so every release file clearly shows its version",
+    "Versioned APK downloads (InsuMinder-v2.5.0.apk) so every release file clearly shows its version",
     "Fixed Android APK release pipeline reliability with Gradle retry and stale asset cleanup",
     "Fixed Android WebView pause/resume lifecycle, renderer crash recovery, and update modal lock during phone calls"
   ],
   he: [
-    "שמות קבצי APK עם מספר גרסה (InsuMinder-v2.4.5.apk) לזיהוי ברור של כל הורדה",
+    "שמות קבצי APK עם מספר גרסה (InsuMinder-v2.5.0.apk) לזיהוי ברור של כל הורדה",
     "שיפור יציבות בניית ה-APK ב-CI עם ניסיונות חוזרים וניקוי קבצים ישנים",
     "תיקון מחזור חיי WebView, התאוששות מקריסת מנוע ותקיעת חלון העדכון בזמן שיחות טלפון"
   ],
   ru: [
-    "Версионные имена APK-файлов (InsuMinder-v2.4.5.apk) для точного определения версии при загрузке",
+    "Версионные имена APK-файлов (InsuMinder-v2.5.0.apk) для точного определения версии при загрузке",
     "Повышена надёжность сборки Android APK в CI с повторами Gradle и очисткой старых файлов",
     "Исправлен жизненный цикл WebView, восстановление рендерера и блокировка окна обновления во время звонков"
   ]

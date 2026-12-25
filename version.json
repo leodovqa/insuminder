@@ -1,8 +1,8 @@
 {
     "name":  "insuminder",
     "fullName":  "InsuMinder",
-    "version":  "2.4.5",
-    "versionCode":  37,
+    "version":  "2.5.0",
+    "versionCode":  38,
     "versionHistory":  [
                            "1.0.0",
                            "1.1.0",
@@ -39,7 +39,8 @@
                            "2.4.2",
                            "2.4.3",
                            "2.4.4",
-                           "2.4.5"
+                           "2.4.5",
+                           "2.5.0"
                        ],
-    "changelog":  "Align InsuMinder with IMOH single-source-of-truth rules and CI/pre-commit hooks (v2.4.5)."
+    "changelog":  "Add multi-stage prod (Nginx) and dev (Vite HMR) Docker targets managed by IMOH docker-stack.json and ignore public/ during polling (v2.5.0)."
 }
