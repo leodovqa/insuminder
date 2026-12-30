@@ -54,12 +54,12 @@ The VAPID private key is used to sign RFC 8292 JWTs for Web Push notifications d
 ### Google Cloud & Firebase Client API Key Security Lockdown Guide
 > **Status**: ✅ HARDENED in v2.3.1  
 > **Project**: `insuminder-f6f48`  
-> **API Key (in `android/app/google-services.json`)**: `AIzaSyCeFVJjCSlHj44jIYyMZ5ldqHxspPkWpsc`  
+> **API Key (in `android/app/google-services.json`)**: `<FIREBASE_ANDROID_API_KEY — see Google Cloud Console / android/app/google-services.json>`  
 > **Android Application ID**: `com.insuminder.app`  
 
 #### Step-by-Step Google Cloud Console Restriction Instructions:
 1. Navigate to: [Google Cloud Console Credentials](https://console.cloud.google.com/apis/credentials?project=insuminder-f6f48)
-2. Locate and edit the Android API key: `AIzaSyCeFVJjCSlHj44jIYyMZ5ldqHxspPkWpsc` (often labeled "Android key (auto created by Firebase)").
+2. Locate and edit the Android API key: `<FIREBASE_ANDROID_API_KEY — see Google Cloud Console / android/app/google-services.json>` (often labeled "Android key (auto created by Firebase)").
 3. **Set Application Restrictions**:
    - Select **Android apps**.
    - Click **Add package name and fingerprint**:
