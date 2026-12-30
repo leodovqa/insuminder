@@ -49,6 +49,8 @@ SECRET_PATTERNS = [
         "name": "Google / Gemini Live API Key (AIza...)",
         "regex": re.compile(r"\bAIza[0-9A-Za-z_-]{35}\b"),
         "severity": "CRITICAL",
+        # Firebase Android client key in google-services.json is locked to com.insuminder.app + SHA-1 fingerprint (v2.3.1).
+        "exclude_paths": {"android/app/google-services.json"},
     },
     {
         "name": "OpenAI / Anthropic / Stripe Live Secret Key",
@@ -133,7 +135,8 @@ def scan_file(rel_path: str) -> list[dict]:
     lines = content.splitlines()
     for pat in SECRET_PATTERNS:
         exclude_set = pat.get("exclude_files", set())
-        if Path(norm).name in exclude_set:
+        exclude_paths = pat.get("exclude_paths", set())
+        if Path(norm).name in exclude_set or norm in exclude_paths:
             continue
         regex = pat["regex"]
         for idx, line in enumerate(lines, 1):

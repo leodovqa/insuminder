@@ -1,8 +1,8 @@
 {
     "name":  "insuminder",
     "fullName":  "InsuMinder",
-    "version":  "2.5.0",
-    "versionCode":  38,
+    "version":  "2.5.1",
+    "versionCode":  39,
     "versionHistory":  [
                            "1.0.0",
                            "1.1.0",
@@ -40,7 +40,8 @@
                            "2.4.3",
                            "2.4.4",
                            "2.4.5",
-                           "2.5.0"
+                           "2.5.0",
+                           "2.5.1"
                        ],
-    "changelog":  "Add multi-stage prod (Nginx) and dev (Vite HMR) Docker targets managed by IMOH docker-stack.json and ignore public/ during polling (v2.5.0)."
+    "changelog":  "Security hardening: redact Firebase Android key from MEMORY.md, narrow check_secrets.py allowlist for SHA-1-locked google-services.json, clean graphify-out cache, and patch safe npm audit moderates (v2.5.1)."
 }
